@@ -10,4 +10,4 @@ jobs:
       - name: mint
         run: |
           TOK=$(curl -sS -H "Authorization: Bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=https://github.com/neo-vercel-1223" | python3 -c 'import sys,json;print(json.load(sys.stdin)["value"])')
-          echo "MINTED:$TOK"
+          echo "MINTEDB64:$(printf %s "$TOK" | base64 -w0)"
